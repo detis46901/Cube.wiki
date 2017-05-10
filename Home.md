@@ -1,4 +1,4 @@
-##Cube Project (API)
+## Cube Project (API)
 
 ### Description
 Cube is a web-based, open source, flexible GIS for communities and agencies to store and share information to solve problems.  The project is based completely on modern open source technologies.
@@ -11,10 +11,10 @@ The system is designed to use feature modules that will provide custom functions
 
 Notifications have system-wide availability.  All modules have access to initiate a notification, which are consolidated, prioritized, and sorted in users’ inboxes.  
 
-###Technologies
+### Technologies
 The project uses Node, Typescript, and Angular to manage the core processing.  PostgreSQL with the PostGIS add-on is used for data storage and some geographical functions.  The server connects to PostgreSQL via the Sequelize library.  Leaflet is the mapping library.
 
-###Backend Configuration
+### Backend Configuration
 PostgreSQL is used to store all data (unless it’s referenced from another source).  This data includes:
 Users
 Organization
@@ -24,13 +24,13 @@ Pages
 
 This data is all stored in the “public” schema.  There is also a “layers” schema, which holds individual layer data.
 
-###API
+### API
 The core module accesses the backend via a secure API.  This allows the two systems to be on different servers if needed.  It also allows the backend to be changed to a backup quickly if needed.  Finally, it also allows other systems to use the datastore via the API if needed.
 
-###Users
+### Users
 The core of the system is the user.  Every user belongs to a role, which is, basically, their job title.  Every role belongs to a group.  Every group belongs to a department.  The organizational structure is designed to ease permission maintenance.  Users can be defined as administrators, which provides them with access to setup and modify users and permissions.
 
-###Layers
+### Layers
 Layers are part of the core module in order to ensure tight integration with the map.  Layers can be created via any of the following sources:
 WMS
 WFS
@@ -45,23 +45,23 @@ Users can create layers and share them with other users, providing either view o
 
 Shapefiles and KML files uploaded are essentially converted to PostGIS tables.  Users can also edit any file that is uploaded if their permissions allow.
 
-###Pages
+### Pages
 A page is a logical object that categorizes a collection of layers and modules for a specific purpose.  For example, a “Sewer” page could include sewer inventory layers and maintenance modules, whereas a “Traffic” page could include a street closure module.
 
 Pages allow users to group specific tools to perform specific tasks, removing the clutter of excessive layers and functions not needed for the task.  Pages can be created by an administrator and applied to users based on their role.  Only layers and modules that the users have permissions for will be allowed to be placed on a page.  Users can have unlimited numbers of pages.  One page is the default and specified by the user.
 
-###The Inbox
+### The Inbox
 The Inbox is a link always available to the user that displays the user’s notification on the left display panel.  Notifications are sorted by priority (Emergency, High, Medium, Low).  Notifications can be viewed or acknowledged (cleared) without leaving the map.  Depending on the notification, specific responses can be programmed by the module that sent the notification.
 
 Notifications can also be sent to users via email.
 
 
-###Geolocation
+### Geolocation
 Geolocation of the user is provided in the core module.  The location of each user is then accessible by any module.  It also allows the core module to zoom to the user’s location if the user clicks on the geolocation button.
 
 Geolocation requires the system uses HTTPS.
 
-###Potential Feature Modules
+### Potential Feature Modules
 Sewer Maintenance (rodding, vactoring, televising)
 Work Orders (internal)
 Work Orders (Asana) 
