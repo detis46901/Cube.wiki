@@ -4,10 +4,7 @@ These instructions are for installing Cube on a local machine.  If you just want
 # Download & Install PostgreSQL
 [Download Page](https://www.postgresql.org/download/)
 Make sure you remember what you set as the admin login/password.
-
-# Download & Install PgAdmin
-There are other PostgreSQL administration apps, but these instructions assume this is the one you're working with.
-[PostgreSQL Download Page](https://www.pgadmin.org/download/)
+Make sure you also install PgAdmin (there's an option in the install process).
 
 # Configure PostGIS
 1. open PgAdmin
@@ -29,17 +26,18 @@ There are other PostgreSQL administration apps, but these instructions assume th
 2. Navigate to the folder you want to install the API
 3. Type, "git clone https://github.com/detis46901/API.git"
 4. Once it's complete, type, "cd API".
-5. Type, "npm install".
+5. Type, "npm install".  This downloads all the dependencies.
 6. Open Visual Studio Code.
 7. Open the API folder.
-8. Open the gulpfile.js file.
-9. Under "env:", change the "DB_HOST" to "localhost"
-10. Change the "DB_NAME" to "cube_demo"
-11. Change the "DB_USERNAME" to your PostgreSQL admin username
-12. Change the "DB_PASSWORD" to your PostgreSQL admin password
-13.  Open the terminal (ctrl + `).  That's a backwards apostrophe.
-14.  In the terminal, type, "gulp start-server"
-15.  It may error.  If it does, run it up to three more times until it doesn't.  This is due to a bug in the order of the table creation.
+8. Open the 'server/core' folder.  Rename the file 'environment-sample.ts' to 'environment.ts'.  Open 'environment.ts'
+9. Set the JWT Secret to whatever you want.
+10. Change the "DB_HOST" to "localhost"
+11. Change the "DB_NAME" to "cube_demo"
+12. Change the "DB_USERNAME" to your PostgreSQL admin username
+13. Change the "DB_PASSWORD" to your PostgreSQL admin password
+14.  Open the terminal (ctrl + `).  That's a backwards apostrophe.
+15.  In the terminal, type, "gulp start-server"
+16.  It may error.  If it does, run it up to three more times until it doesn't.  This is due to a bug in the order of the table creation.
 
 # Install the client
 1. Go back to the node.js command prompt.
@@ -56,4 +54,9 @@ There are other PostgreSQL administration apps, but these instructions assume th
 12. Press, "ctrl+`" to open the terminal.
 13. Type, "ng serve"
 14.  Go to your browser and open a window.  Go to: "localhost:4200".  This should give you the login page.
-15.  Log in.  The standard username and password is: 
+15.  Log in.  The standard username and password is:
+
+Username: administrator@gmail.com
+Password: admin
+
+With no layers created, there won't be a map.  Go to the Admin Settings to add users, servers, layers, and permissions.
