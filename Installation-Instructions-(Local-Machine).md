@@ -3,7 +3,7 @@ These instructions are for installing Cube on a local machine.  If you just want
 
 # Download & Install PostgreSQL
 [Download Page](https://www.postgresql.org/download/)
-Make sure you remember what you set at the admin login/password.
+Make sure you remember what you set as the admin login/password.
 
 # Download & Install PgAdmin
 There are other PostgreSQL administration apps, but these instructions assume this is the one you're working with.
